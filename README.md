@@ -185,7 +185,7 @@ User-uploaded waste-report photos are the only data that needs special handling 
 - **App fails to start / crash loop**: check Render logs. `DATABASE_URL is not set` means `ENVIRONMENT=production` is set but `DATABASE_URL` isn't — add it in the dashboard.
 - **Missing `DATABASE_URL`**: production intentionally refuses to fall back to SQLite; set it to the Supabase connection string.
 - **Supabase connection failure**: verify the connection string and that the Supabase project is active.
-- **Uploaded images don't appear / broken image links**: verify `SUPABASE_URL` / `SUPABASE_PUBLISHABLE_KEY` are set and that the `waste-images` bucket is public with anon insert/select RLS policies.
+- **Uploaded images don't appear / broken image links**: verify `SUPABASE_URL` / `SUPABASE_PUBLISHABLE_KEY` are set and that the `waste-images` bucket is public with anon insert/select RLS policie.
 - **GitHub Actions failure**: check the `validate` job logs — usually a dependency or import error.
 - **Render deployment doesn't trigger after a push**: confirm `RENDER_DEPLOY_HOOK_URL` is set as a repository secret.
 - **Health check failing on Render**: confirm the Start Command binds `$PORT` (`gunicorn run:app --bind 0.0.0.0:$PORT`) and matches what's configured in the Render dashboard.
